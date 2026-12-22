@@ -37,7 +37,7 @@ public class AimAssistClient implements ClientModInitializer {
 
       Entity t = client.world.getOtherEntities(client.player,
               client.player.getBoundingBox().expand(RANGE),
-              e -> e instanceof LivingEntity && e.isAlive() && !(e instanceof PlayerEntity))
+              e -> e instanceof LivingEntity && e.isAlive())
           .stream().min(Comparator.comparingDouble(client.player::distanceTo)).orElse(null);
       if (t == null) return;
 
